@@ -31,7 +31,7 @@ jobs:
       attestations: write
       contents: read
       id-token: write
-    uses: tempoxyz/gh-actions/.github/workflows/cloudflare-deploy-broker-build.yml@0319990f50971b44f0e7d6ac03f080323ca22178 # 2026-10-28T23-57-40Z-0319990f
+    uses: tempoxyz/gh-actions/.github/workflows/cloudflare-deploy-broker-build.yml@ae362fbb5b5ff1100269c86935b781a09845144e # 2026-12-01T02-58-01Z-ae362fbb
     with:
       artifact-name: pathusd-reserves
 
@@ -44,11 +44,11 @@ jobs:
       id-token: write
     steps:
       - name: Secure runner
-        uses: tempoxyz/gh-actions/actions/secure-runner@0319990f50971b44f0e7d6ac03f080323ca22178 # 2026-10-28T23-57-40Z-0319990f
+        uses: tempoxyz/gh-actions/actions/secure-runner@ae362fbb5b5ff1100269c86935b781a09845144e # 2026-12-01T02-58-01Z-ae362fbb
 
       - name: Deploy through the broker
         id: broker
-        uses: tempoxyz/gh-actions/actions/cloudflare-deploy-broker@3b48f6372c71d89bb4f9b581ba523f9537dc56eb # 2026-11-29T00-40-38Z-3b48f637
+        uses: tempoxyz/gh-actions/actions/cloudflare-deploy-broker@ae362fbb5b5ff1100269c86935b781a09845144e # 2026-12-01T02-58-01Z-ae362fbb
         with:
           deployment-id: pathusd-reserves
           artifact-id: ${{ needs.build.outputs.artifact-id }}
@@ -75,10 +75,10 @@ jobs:
       id-token: write
     steps:
       - name: Secure runner
-        uses: tempoxyz/gh-actions/actions/secure-runner@2f7879fb614d36e3d2c80c8a14b3abdb33ff1085 # 2026-10-29T06-43-04Z-2f7879fb
+        uses: tempoxyz/gh-actions/actions/secure-runner@ae362fbb5b5ff1100269c86935b781a09845144e # 2026-12-01T02-58-01Z-ae362fbb
 
       - name: Delete the pull request's preview
-        uses: tempoxyz/gh-actions/actions/cloudflare-deploy-broker-delete-preview@3b48f6372c71d89bb4f9b581ba523f9537dc56eb # 2026-11-29T00-40-38Z-3b48f637
+        uses: tempoxyz/gh-actions/actions/cloudflare-deploy-broker-delete-preview@ae362fbb5b5ff1100269c86935b781a09845144e # 2026-12-01T02-58-01Z-ae362fbb
         with:
           deployment-id: pathusd-reserves
           account-id: ba6ee3674b03f08481e57ff9992c601e
